@@ -8,7 +8,8 @@ export default function QrPage() {
   const [base, setBase] = useState("");
   const [codes, setCodes] = useState([]);
 
-  useEffect(() => setBase(window.location.origin), []);
+  // Locked to the production domain so printed QR codes never change.
+  useEffect(() => setBase("https://xiaojiujia.vercel.app"), []);
 
   useEffect(() => {
     if (!base) return;
