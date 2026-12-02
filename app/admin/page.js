@@ -16,6 +16,8 @@ export default function Admin() {
   const [filter, setFilter] = useState("all");
   const [selId, setSelId] = useState(null);
   const [confirmDel, setConfirmDel] = useState(false);
+  const [pending, setPending] = useState(null);
+  useEffect(() => setPending(null), [selId]);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
@@ -81,6 +83,7 @@ export default function Admin() {
 
   const shown = filter === "all" ? rows : rows.filter((r) => r.status === filter);
   const sel = rows.find((r) => r.id === selId);
+  const cur = pending || sel?.status;
   const time = (d) => new Date(d).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   const count = (s) => rows.filter((r) => r.status === s).length;
 
@@ -135,12 +138,15 @@ export default function Admin() {
             <label>Status</label>
             <div className="statusbtns">
               {STATUS.map((s) => (
-                <button key={s} type="button" className={`ghost ${sel.status === s ? "on " + s : ""}`} onClick={() => changeStatus(sel.id, s)}>
+                <button key={s} type="button" className={`ghost ${cur === s ? "on " + s : ""}`} onClick={() => setPending(s)}>
                   {LABEL[s]}
                 </button>
               ))}
             </div>
-            <button type="button" className="ghost full" style={{ color: "var(--bad)", padding: 10 }} onClick={() => setConfirmDel(true)}>
+            <button type="button" className="full" disabled={cur === sel.status} onClick={() => { changeStatus(sel.id, cur); setSelId(null); }}>
+              Apply
+            </button>
+            <button type="button" className="ghost full" style={{ color: "var(--bad)", padding: 10, marginTop: 10 }} onClick={() => setConfirmDel(true)}>
               Delete request
             </button>
           </div>
