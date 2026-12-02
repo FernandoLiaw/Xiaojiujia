@@ -27,7 +27,7 @@ export default function History() {
   const router = useRouter();
   const [days, setDays] = useState(null);
   const [open, setOpen] = useState(null);
-  const [onlyNotDone, setOnlyNotDone] = useState(true);
+  const [filter, setFilter] = useState("notdone");
 
   async function load() {
     const { data: s } = await supabase.auth.getSession();
@@ -47,7 +47,8 @@ export default function History() {
   useEffect(() => { load(); }, []);
 
   const sel = days?.find((d) => d.key === open);
-  const shown = sel ? (onlyNotDone ? sel.rows.filter((r) => r.status !== "done") : sel.rows) : [];
+  const shown = !sel ? [] : sel.rows.filter((r) =>
+    filter === "all" ? true : filter === "notdone" ? r.status !== "done" : r.status === filter);
 
   return (
     <main className="wrap withnav">
@@ -67,7 +68,7 @@ export default function History() {
           const c = (s) => rows.filter((r) => r.status === s).length;
           const notDone = rows.length - c("done");
           return (
-            <button key={key} className="daycard" onClick={() => { setOnlyNotDone(true); setOpen(key); }}>
+            <button key={key} className="daycard" onClick={() => { setFilter("notdone"); setOpen(key); }}>
               <div className="dayhead">
                 <div>
                   <div className="daytitle">{dayTitle(key)}</div>
@@ -96,8 +97,9 @@ export default function History() {
             <h2 className="cardtitle" style={{ paddingRight: 30 }}>{dayTitle(sel.key)}</h2>
             <p className="muted" style={{ margin: "0 0 12px", fontSize: 13 }}>06:00 – 06:00 ({nextDate(sel.key)})</p>
             <div className="row" style={{ marginBottom: 12 }}>
-              <button className="ghost" style={onlyNotDone ? { borderColor: "var(--accent)", color: "var(--accent)" } : {}} onClick={() => setOnlyNotDone(true)}>Not done</button>
-              <button className="ghost" style={!onlyNotDone ? { borderColor: "var(--accent)", color: "var(--accent)" } : {}} onClick={() => setOnlyNotDone(false)}>All</button>
+              {[["notdone", "Not done"], ["all", "All"], ["done", "Done"], ["rejected", "Rejected"]].map(([k, l]) => (
+                <button key={k} className="ghost" style={filter === k ? { borderColor: "var(--accent)", color: "var(--accent)" } : {}} onClick={() => setFilter(k)}>{l}</button>
+              ))}
             </div>
             <div className="reqlist">
               {shown.map((r) => (
@@ -108,7 +110,7 @@ export default function History() {
                   <span className={`pill ${r.status}`}>{LABEL[r.status]}</span>
                 </div>
               ))}
-              {!shown.length && <p className="muted">Every song was played. 🎉</p>}
+              {!shown.length && <p className="muted">{filter === "notdone" ? "Every song was played." : "No requests here."}</p>}
             </div>
           </div>
         </div>
