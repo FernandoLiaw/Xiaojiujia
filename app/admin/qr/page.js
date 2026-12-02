@@ -35,6 +35,7 @@ export default function QrPage() {
       <div className="qrgrid">
         {codes.map((c) => (
           <div className="qr" key={c.meja}>
+            <img src="/logo.png" alt="Xiao Jiu Jia" className="qrlogo" />
             <img src={c.img} alt={`QR table ${c.meja}`} />
             <div style={{ fontWeight: 800, fontSize: 22 }}>TABLE {c.meja}</div>
             <div style={{ fontSize: 13 }}>Scan to request a song 🎵</div>

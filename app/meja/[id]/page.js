@@ -66,8 +66,9 @@ export default function TablePage({ params }) {
 
   return (
     <main className="wrap">
-      <h1>🎵 Song Request</h1>
-      <p className="muted">Table {table}</p>
+      <img src="/logo.png" alt="Xiao Jiu Jia" className="logo" />
+      <h1 style={{ textAlign: "center" }}>Song Request</h1>
+      <p className="muted" style={{ textAlign: "center" }}>Table {table}</p>
       <form className="card" onSubmit={submit}>
         <label>Song title *</label>
         <input value={form.judul} onChange={set("judul")} maxLength={120} required />

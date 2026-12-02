@@ -62,7 +62,8 @@ export default function Admin() {
   if (!session)
     return (
       <main className="wrap">
-        <h1>Admin Login</h1>
+        <img src="/logo.png" alt="Xiao Jiu Jia" className="logo" />
+        <h1 style={{ textAlign: "center" }}>Admin Login</h1>
         <form className="card" onSubmit={login}>
           <label>Email</label>
           <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
@@ -80,11 +81,14 @@ export default function Admin() {
   return (
     <main className="wrap wide">
       <div className="row" style={{ justifyContent: "space-between" }}>
-        <div>
+        <div className="row">
+          <img src="/logo.png" alt="Xiao Jiu Jia" style={{ height: 56 }} />
+          <div>
           <h1>Song Requests</h1>
           <p className="muted">
             {count("waiting")} waiting · {count("done")} done · {count("rejected")} rejected · live updates
           </p>
+          </div>
         </div>
         <div className="row">
           <Link href="/admin/qr"><button className="ghost">Table QR</button></Link>
