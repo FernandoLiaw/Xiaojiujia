@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import RefreshButton from "@/app/RefreshButton";
 
 const KEY = "song_request_tokens";
 const LABEL = { waiting: "Waiting", done: "Done", rejected: "Rejected" };
@@ -65,7 +66,8 @@ export default function TablePage({ params }) {
   }
 
   return (
-    <main className="wrap">
+    <main className="wrap" style={{ position: "relative" }}>
+      <RefreshButton onRefresh={loadMine} style={{ position: "absolute", top: 24, right: 16 }} />
       <img src="/logo.png" alt="Xiao Jiu Jia" className="logo" />
       <h1 style={{ textAlign: "center" }}>Song Request</h1>
       <p className="muted" style={{ textAlign: "center" }}>Table {table}</p>
