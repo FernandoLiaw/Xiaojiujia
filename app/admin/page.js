@@ -35,10 +35,20 @@ export default function Admin() {
     return () => supabase.removeChannel(ch);
   }, [session]);
 
+  // The list resets every day at 06:00 (bar closes after midnight).
+  // Older requests stay in the database, they are just hidden here.
+  function sinceSixAM() {
+    const d = new Date();
+    if (d.getHours() < 6) d.setDate(d.getDate() - 1);
+    d.setHours(6, 0, 0, 0);
+    return d;
+  }
+
   async function load() {
     const { data } = await supabase
       .from("requests")
       .select("*")
+      .gte("created_at", sinceSixAM().toISOString())
       .order("created_at", { ascending: false })
       .limit(300);
     setRows(data || []);
@@ -95,7 +105,7 @@ export default function Admin() {
           <div>
           <h1>Song Requests</h1>
           <p className="muted">
-            {count("waiting")} waiting · {count("done")} done · {count("rejected")} rejected · live updates
+            {count("waiting")} waiting · {count("done")} done · {count("rejected")} rejected · since 06:00
           </p>
           </div>
         </div>
