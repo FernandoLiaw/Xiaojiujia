@@ -25,7 +25,10 @@ export default function QrPage() {
     <main className="wrap wide">
       <div className="noprint">
         <Link href="/admin" className="muted">← Back</Link>
-        <h1 style={{ marginTop: 12 }}>Table QR Codes</h1>
+        <div className="row" style={{ marginTop: 12 }}>
+          <img src="/logo.png" alt="Xiao Jiu Jia" style={{ height: 56 }} />
+          <h1>Table QR Codes</h1>
+        </div>
         <div className="row" style={{ marginTop: 12 }}>
           <label style={{ margin: 0 }}>Number of tables</label>
           <input type="number" min={1} max={100} value={jumlah} onChange={(e) => setJumlah(e.target.value)} style={{ width: 100 }} />
@@ -35,7 +38,6 @@ export default function QrPage() {
       <div className="qrgrid">
         {codes.map((c) => (
           <div className="qr" key={c.meja}>
-            <img src="/logo.png" alt="Xiao Jiu Jia" className="qrlogo" />
             <img src={c.img} alt={`QR table ${c.meja}`} />
             <div style={{ fontWeight: 800, fontSize: 22 }}>TABLE {c.meja}</div>
             <div style={{ fontSize: 13 }}>Scan to request a song 🎵</div>
