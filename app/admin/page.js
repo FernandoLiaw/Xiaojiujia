@@ -14,6 +14,7 @@ export default function Admin() {
   const [err, setErr] = useState("");
   const [rows, setRows] = useState([]);
   const [filter, setFilter] = useState("all");
+  const [selId, setSelId] = useState(null);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
@@ -53,9 +54,10 @@ export default function Admin() {
   }
 
   async function remove(id) {
-    if (!confirm("Delete this request?")) return;
+    if (!confirm("Delete this request?")) return false;
     await supabase.from("requests").delete().eq("id", id);
     load();
+    return true;
   }
 
   if (session === undefined) return <main className="wrap">Loading...</main>;
@@ -77,6 +79,8 @@ export default function Admin() {
     );
 
   const shown = filter === "all" ? rows : rows.filter((r) => r.status === filter);
+  const sel = rows.find((r) => r.id === selId);
+  const time = (d) => new Date(d).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   const count = (s) => rows.filter((r) => r.status === s).length;
 
   return (
@@ -102,33 +106,45 @@ export default function Admin() {
             </button>
           ))}
         </div>
-        <div className="tablewrap">
-          <table>
-            <thead>
-              <tr><th>Time</th><th>Table</th><th>Song</th><th>Artist</th><th>Name</th><th>Note</th><th>Status</th><th></th></tr>
-            </thead>
-            <tbody>
-              {shown.map((r) => (
-                <tr key={r.id}>
-                  <td data-label="Time">{new Date(r.created_at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} <span className="muted" style={{ fontSize: 11 }}>{new Date(r.created_at).toLocaleDateString("en-GB")}</span></td>
-                  <td data-label="Table"><b>{r.meja}</b></td>
-                  <td data-label="Song" className="lagu">{r.judul}</td>
-                  <td data-label="Artist">{r.artis || "-"}</td>
-                  <td data-label="Name">{r.nama || "-"}</td>
-                  <td data-label="Note">{r.catatan || "-"}</td>
-                  <td data-label="Status">
-                    <select value={r.status} onChange={(e) => changeStatus(r.id, e.target.value)} style={{ padding: 6, fontSize: 13, width: "auto" }}>
-                      {STATUS.map((s) => <option key={s} value={s}>{LABEL[s]}</option>)}
-                    </select>
-                  </td>
-                  <td data-label=""><button className="ghost" onClick={() => remove(r.id)}>Delete</button></td>
-                </tr>
-              ))}
-              {!shown.length && <tr><td colSpan={8} className="muted">No requests yet.</td></tr>}
-            </tbody>
-          </table>
+        <div className="reqlist">
+          {shown.map((r) => (
+            <button key={r.id} className="reqrow" onClick={() => setSelId(r.id)}>
+              <span className="reqtime">{time(r.created_at)}</span>
+              <span className="reqtable">T{r.meja}</span>
+              <span className="reqsong">{r.judul}</span>
+              <span className={`dot ${r.status}`} title={LABEL[r.status]} />
+            </button>
+          ))}
+          {!shown.length && <p className="muted">No requests yet.</p>}
         </div>
       </div>
+
+      {sel && (
+        <div className="modalbg" onClick={() => setSelId(null)}>
+          <div className="card modal" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="modalx" onClick={() => setSelId(null)}>×</button>
+            <h2 className="cardtitle" style={{ fontSize: 22, paddingRight: 30 }}>{sel.judul}</h2>
+            <dl className="detail">
+              <dt>Artist</dt><dd>{sel.artis || "-"}</dd>
+              <dt>Table</dt><dd>{sel.meja}</dd>
+              <dt>Time</dt><dd>{time(sel.created_at)} · {new Date(sel.created_at).toLocaleDateString("en-GB")}</dd>
+              <dt>Name</dt><dd>{sel.nama || "-"}</dd>
+              <dt>Note</dt><dd>{sel.catatan || "-"}</dd>
+            </dl>
+            <label>Status</label>
+            <div className="statusbtns">
+              {STATUS.map((s) => (
+                <button key={s} type="button" className={`ghost ${sel.status === s ? "on " + s : ""}`} onClick={() => changeStatus(sel.id, s)}>
+                  {LABEL[s]}
+                </button>
+              ))}
+            </div>
+            <button type="button" className="ghost full" style={{ color: "var(--bad)", padding: 10 }} onClick={async () => { if (await remove(sel.id)) setSelId(null); }}>
+              Delete request
+            </button>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

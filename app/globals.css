@@ -112,6 +112,28 @@ td.lagu { font-weight:600; min-width:160px; }
 .pill.rejected { background:rgba(255,122,112,.14); color:var(--bad); border-color:rgba(255,122,112,.3); }
 .mine { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--line); }
 
+.reqlist { display:grid; gap:8px; }
+.reqrow {
+  display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+  padding:12px 14px; border-radius:14px; box-shadow:none; font-weight:500;
+  background:rgba(255,255,255,.05); border:1px solid var(--line); color:var(--text);
+}
+.reqrow:active { background:rgba(255,255,255,.1); }
+.reqtime { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; flex:0 0 auto; }
+.reqtable { flex:0 0 auto; font-size:12px; font-weight:700; color:var(--accent); background:rgba(245,185,74,.12); border:1px solid rgba(245,185,74,.3); border-radius:8px; padding:2px 7px; }
+.reqsong { flex:1; min-width:0; font-size:16px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dot { flex:0 0 10px; height:10px; border-radius:50%; }
+.dot.waiting { background:var(--accent); box-shadow:0 0 8px var(--accent); }
+.dot.done { background:var(--ok); }
+.dot.rejected { background:var(--bad); }
+.detail { display:grid; grid-template-columns:70px 1fr; gap:8px 12px; margin:14px 0 0; font-size:15px; }
+.detail dt { color:var(--muted); font-size:13px; padding-top:1px; }
+.detail dd { margin:0; word-break:break-word; }
+.statusbtns { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.statusbtns button { padding:10px 0; font-size:14px; }
+.statusbtns .on.waiting { border-color:var(--accent); color:var(--accent); background:rgba(245,185,74,.15); }
+.statusbtns .on.done { border-color:var(--ok); color:var(--ok); background:rgba(95,211,148,.15); }
+.statusbtns .on.rejected { border-color:var(--bad); color:var(--bad); background:rgba(255,122,112,.15); }
 .qrgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; margin-top:20px; }
 .qr { background:#fff; color:#111; border-radius:16px; padding:16px; text-align:center; }
 .qr img { width:100%; }
