@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import AdminNav from "../AdminNav";
+import { toEmail, displayName } from "@/lib/username";
 
 export default function Profile() {
   const [session, setSession] = useState(undefined);
@@ -47,14 +48,14 @@ export default function Profile() {
     const res = await fetch("/api/create-user", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session?.access_token}` },
-      body: JSON.stringify(nu),
+      body: JSON.stringify({ email: toEmail(nu.email), password: nu.password }),
     });
     const out = await res.json().catch(() => ({}));
     setNuBusy(false);
     if (!res.ok) setNuMsg({ ok: false, text: out.error || "Failed to create account." });
     else {
       setNu({ email: "", password: "" });
-      setNuMsg({ ok: true, text: `Account created: ${out.email}` });
+      setNuMsg({ ok: true, text: `Account created: ${displayName(out.email)}` });
     }
   }
 
@@ -72,7 +73,7 @@ export default function Profile() {
 
       <div className="card">
         <label style={{ marginTop: 0 }}>Logged in as</label>
-        <div style={{ fontSize: 17, wordBreak: "break-all" }}>{session.user.email}</div>
+        <div style={{ fontSize: 17, wordBreak: "break-all" }}>{displayName(session.user.email)}</div>
       </div>
 
       <form className="card" onSubmit={changePassword}>
@@ -88,8 +89,8 @@ export default function Profile() {
       <form className="card" onSubmit={createAccount}>
         <h2 className="cardtitle">Create New Account</h2>
         <p className="muted" style={{ margin: 0, fontSize: 13 }}>The new account can log in to this admin page.</p>
-        <label>Email</label>
-        <input type="email" autoComplete="off" value={nu.email} onChange={(e) => setNu({ ...nu, email: e.target.value })} required />
+        <label>Username or email</label>
+        <input type="text" autoCapitalize="none" autoCorrect="off" autoComplete="off" pattern="[A-Za-z0-9._@+\-]+" title="Letters, numbers, dot, dash or underscore only" value={nu.email} onChange={(e) => setNu({ ...nu, email: e.target.value })} required />
         <label>Password</label>
         <input type="password" autoComplete="new-password" value={nu.password} onChange={(e) => setNu({ ...nu, password: e.target.value })} required />
         <button className="full" disabled={nuBusy}>{nuBusy ? "Creating..." : "Create Account"}</button>

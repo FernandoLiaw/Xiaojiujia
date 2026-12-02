@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import AdminNav from "./AdminNav";
+import { toEmail } from "@/lib/username";
 import { supabase } from "@/lib/supabase";
 
 const STATUS = ["waiting", "done", "rejected"];
@@ -42,7 +43,7 @@ export default function Admin() {
   async function login(e) {
     e.preventDefault();
     setErr("");
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const { error } = await supabase.auth.signInWithPassword({ email: toEmail(email), password });
     if (error) setErr("Login failed: " + error.message);
   }
 
@@ -65,8 +66,8 @@ export default function Admin() {
         <img src="/logo.png" alt="Xiao Jiu Jia" className="logo" />
         <h1 style={{ textAlign: "center" }}>Admin Login</h1>
         <form className="card" onSubmit={login}>
-          <label>Email</label>
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          <label>Username or email</label>
+          <input type="text" autoCapitalize="none" autoCorrect="off" value={email} onChange={(e) => setEmail(e.target.value)} required />
           <label>Password</label>
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
           <button className="full">Log in</button>
