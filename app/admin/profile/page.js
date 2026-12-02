@@ -100,11 +100,13 @@ export default function Profile() {
       </div>
 
       <div className="card" style={{ display: "grid", gap: 10 }}>
-        <button className="menubtn" onClick={() => { setPwMsg(null); setOpen("pw"); }}>Change Password <span>›</span></button>
-        <button className="menubtn" onClick={() => { setNuMsg(null); setOpen("nu"); }}>Create New Account <span>›</span></button>
-        <button className="menubtn" onClick={downloadApp} disabled={installed}>
-          {installed ? "App installed" : "Download App"} <span>{installed ? "✓" : "↓"}</span>
+        <button onClick={downloadApp} disabled={installed} style={{ width: "100%", letterSpacing: ".08em" }}>
+          {installed ? "APP INSTALLED ✓" : "DOWNLOAD"}
         </button>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+          <button className="menubtn center" onClick={() => { setPwMsg(null); setOpen("pw"); }}>Change Password</button>
+          <button className="menubtn center" onClick={() => { setNuMsg(null); setOpen("nu"); }}>Create Account</button>
+        </div>
       </div>
 
       {open === "app" && (
