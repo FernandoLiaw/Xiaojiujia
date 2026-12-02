@@ -137,12 +137,7 @@ export default function Admin() {
         <div className="modalbg" onClick={() => setSelId(null)}>
           <div className="card modal" onClick={(e) => e.stopPropagation()}>
             <button type="button" className="modalx" onClick={() => setSelId(null)}>×</button>
-            <button type="button" className="trash" title="Delete request" aria-label="Delete request" onClick={() => setConfirmDel(true)}>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" />
-              </svg>
-            </button>
-            <h2 className="cardtitle" style={{ fontSize: 22, paddingRight: 80 }}>{sel.judul}</h2>
+            <h2 className="cardtitle" style={{ fontSize: 22, paddingRight: 30 }}>{sel.judul}</h2>
             <dl className="detail">
               <dt>Artist</dt><dd>{sel.artis || "-"}</dd>
               <dt>Table</dt><dd>{sel.meja}</dd>
@@ -158,9 +153,16 @@ export default function Admin() {
                 </button>
               ))}
             </div>
-            <button type="button" className="full" disabled={cur === sel.status} onClick={() => { changeStatus(sel.id, cur); setSelId(null); }}>
-              Apply
-            </button>
+            <div className="applyrow">
+              <button type="button" className="trash" title="Delete request" aria-label="Delete request" onClick={() => setConfirmDel(true)}>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" />
+                </svg>
+              </button>
+              <button type="button" style={{ flex: 1 }} disabled={cur === sel.status} onClick={() => { changeStatus(sel.id, cur); setSelId(null); }}>
+                Apply
+              </button>
+            </div>
           </div>
         </div>
       )}
