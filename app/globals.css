@@ -25,7 +25,8 @@ body {
 /* the logo has a black background: screen-blend makes black transparent */
 img[src="/logo.png"] { mix-blend-mode:screen; }
 
-.wrap { max-width:480px; margin:0 auto; padding:32px 16px; }
+.wrap { position:relative; max-width:480px; margin:0 auto; padding:32px 16px; }
+@media print { .refreshbtn { display:none; } }
 .wide { max-width:1100px; }
 .withnav { padding-bottom:104px; }
 h1 { font-size:26px; margin:0 0 4px; letter-spacing:.01em; }

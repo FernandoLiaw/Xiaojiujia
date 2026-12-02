@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import AdminNav from "./AdminNav";
-import RefreshButton from "@/app/RefreshButton";
 import { toEmail } from "@/lib/username";
 import { supabase } from "@/lib/supabase";
 
@@ -100,9 +99,8 @@ export default function Admin() {
           </p>
           </div>
         </div>
-        <RefreshButton onRefresh={load} />
       </div>
-      <AdminNav />
+      <AdminNav onRefresh={load} />
 
       <div className="card">
         <div className="row" style={{ marginBottom: 12 }}>
