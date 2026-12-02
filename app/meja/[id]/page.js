@@ -72,7 +72,7 @@ export default function TablePage({ params }) {
       <form className="card" onSubmit={submit}>
         <label>Song title *</label>
         <input value={form.judul} onChange={set("judul")} maxLength={120} required />
-        <label>Artist</label>
+        <label>Artist (optional)</label>
         <input value={form.artis} onChange={set("artis")} maxLength={120} />
         <label>Your name (optional)</label>
         <input value={form.nama} onChange={set("nama")} maxLength={60} />
