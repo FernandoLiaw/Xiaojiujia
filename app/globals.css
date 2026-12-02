@@ -80,6 +80,17 @@ button.ghost {
 .refreshbtn { padding:9px; line-height:0; border-radius:50%; color:var(--text); background:rgba(255,255,255,.08); border:1px solid var(--line); box-shadow:none; backdrop-filter:var(--blur); -webkit-backdrop-filter:var(--blur); }
 .refreshbtn .spin { animation:spin .6s linear infinite; }
 @keyframes spin { to { transform:rotate(360deg); } }
+.daycard { display:block; width:100%; text-align:left; padding:16px; border-radius:18px; color:var(--text); font-weight:400; box-shadow:none;
+  background:linear-gradient(180deg, var(--glass-strong), var(--glass)); border:1px solid var(--line);
+  backdrop-filter:var(--blur); -webkit-backdrop-filter:var(--blur); }
+.dayhead { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.daytitle { font-size:16px; font-weight:700; }
+.notdone { text-align:center; padding:6px 12px; border-radius:12px; background:rgba(255,122,112,.14); border:1px solid rgba(255,122,112,.3); color:var(--bad); line-height:1.1; }
+.notdone b { display:block; font-size:22px; }
+.notdone span { font-size:11px; }
+.notdone.zero { background:rgba(95,211,148,.14); border-color:rgba(95,211,148,.3); color:var(--ok); }
+.daystats { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:12px; font-size:13px; color:var(--muted); }
+.s-done { color:var(--ok); } .s-waiting { color:var(--accent); } .s-rejected { color:var(--bad); }
 .steps { margin:0; padding-left:20px; font-size:14px; line-height:1.7; }
 .qrdl { margin-top:10px; width:100%; padding:8px 0; font-size:13px; }
 .menubtn span { color:var(--accent); font-size:20px; line-height:1; }
