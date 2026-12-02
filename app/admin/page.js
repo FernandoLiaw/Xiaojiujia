@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import AdminNav from "./AdminNav";
 import { supabase } from "@/lib/supabase";
 
 const STATUS = ["waiting", "done", "rejected"];
@@ -79,7 +79,7 @@ export default function Admin() {
   const count = (s) => rows.filter((r) => r.status === s).length;
 
   return (
-    <main className="wrap wide">
+    <main className="wrap wide withnav">
       <div className="row" style={{ justifyContent: "space-between" }}>
         <div className="row">
           <img src="/logo.png" alt="Xiao Jiu Jia" style={{ height: 56 }} />
@@ -90,11 +90,8 @@ export default function Admin() {
           </p>
           </div>
         </div>
-        <div className="row">
-          <Link href="/admin/qr"><button className="ghost">Table QR</button></Link>
-          <button className="ghost" onClick={() => supabase.auth.signOut()}>Log out</button>
-        </div>
       </div>
+      <AdminNav />
 
       <div className="card">
         <div className="row" style={{ marginBottom: 12 }}>

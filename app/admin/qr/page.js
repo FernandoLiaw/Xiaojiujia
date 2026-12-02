@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import AdminNav from "../AdminNav";
 import QRCode from "qrcode";
 
 export default function QrPage() {
@@ -23,10 +23,9 @@ export default function QrPage() {
   }, [jumlah, base]);
 
   return (
-    <main className="wrap wide">
+    <main className="wrap wide withnav">
       <div className="noprint">
-        <Link href="/admin" className="muted">← Back</Link>
-        <div className="row" style={{ marginTop: 12 }}>
+        <div className="row">
           <img src="/logo.png" alt="Xiao Jiu Jia" style={{ height: 56 }} />
           <h1>Table QR Codes</h1>
         </div>
@@ -45,6 +44,7 @@ export default function QrPage() {
           </div>
         ))}
       </div>
+      <AdminNav />
     </main>
   );
 }
