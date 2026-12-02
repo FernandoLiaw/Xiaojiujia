@@ -1,4 +1,4 @@
-.logo { display:block; width:220px; max-width:70%; margin:0 auto 8px; }
+.logo { display:block; width:130px; max-width:40%; margin:0 auto 4px; }
 .qr .qrlogo { background:#000; border-radius:8px; margin-bottom:10px; }
 :root { --bg:#000; --card:#15110c; --line:#2e2618; --text:#f6ead2; --muted:#a8977a; --accent:#f2b544; --ok:#4fb477; --bad:#e0605a; }
 * { box-sizing: border-box; }
