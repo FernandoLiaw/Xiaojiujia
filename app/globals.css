@@ -1,6 +1,11 @@
 .logo { display:block; width:130px; max-width:40%; margin:0 auto 4px; }
 .withnav { padding-bottom: 96px; }
 .cardtitle { font-size:17px; margin:0 0 4px; }
+.menubtn { display:flex; justify-content:space-between; align-items:center; width:100%; background:#1f1912; color:var(--text); border:1px solid var(--line); font-weight:600; text-align:left; }
+.menubtn span { color:var(--accent); font-size:20px; line-height:1; }
+.modalbg { position:fixed; inset:0; background:rgba(0,0,0,.7); display:flex; align-items:center; justify-content:center; padding:16px; z-index:50; }
+.modal { position:relative; width:100%; max-width:420px; margin:0; max-height:90vh; overflow-y:auto; }
+.modalx { position:absolute; top:10px; right:12px; background:transparent; color:var(--muted); font-size:24px; padding:4px 8px; font-weight:400; }
 .bottomnav { position:fixed; left:0; right:0; bottom:0; display:flex; background:#0c0a07; border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); z-index:10; }
 .bottomnav a { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 0 12px; color:var(--muted); text-decoration:none; font-size:11px; font-weight:600; letter-spacing:.06em; }
 .bottomnav a.active { color:var(--accent); }

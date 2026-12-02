@@ -16,6 +16,7 @@ export default function Profile() {
   const [nu, setNu] = useState({ email: "", password: "" });
   const [nuMsg, setNuMsg] = useState(null);
   const [nuBusy, setNuBusy] = useState(false);
+  const [open, setOpen] = useState(null);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -76,7 +77,15 @@ export default function Profile() {
         <div style={{ fontSize: 17, wordBreak: "break-all" }}>{displayName(session.user.email)}</div>
       </div>
 
-      <form className="card" onSubmit={changePassword}>
+      <div className="card" style={{ display: "grid", gap: 10 }}>
+        <button className="menubtn" onClick={() => { setPwMsg(null); setOpen("pw"); }}>Change Password <span>›</span></button>
+        <button className="menubtn" onClick={() => { setNuMsg(null); setOpen("nu"); }}>Create New Account <span>›</span></button>
+      </div>
+
+      {open === "pw" && (
+      <div className="modalbg" onClick={() => setOpen(null)}>
+      <form className="card modal" onSubmit={changePassword} onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="modalx" onClick={() => setOpen(null)}>×</button>
         <h2 className="cardtitle">Change Password</h2>
         <label>New password</label>
         <input type="password" autoComplete="new-password" value={pw.a} onChange={(e) => setPw({ ...pw, a: e.target.value })} required />
@@ -85,8 +94,13 @@ export default function Profile() {
         <button className="full" disabled={pwBusy}>{pwBusy ? "Saving..." : "Update Password"}</button>
         {pwMsg && <p className={`msg ${pwMsg.ok ? "ok" : "bad"}`}>{pwMsg.text}</p>}
       </form>
+      </div>
+      )}
 
-      <form className="card" onSubmit={createAccount}>
+      {open === "nu" && (
+      <div className="modalbg" onClick={() => setOpen(null)}>
+      <form className="card modal" onSubmit={createAccount} onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="modalx" onClick={() => setOpen(null)}>×</button>
         <h2 className="cardtitle">Create New Account</h2>
         <p className="muted" style={{ margin: 0, fontSize: 13 }}>The new account can log in to this admin page.</p>
         <label>Username or email</label>
@@ -96,6 +110,8 @@ export default function Profile() {
         <button className="full" disabled={nuBusy}>{nuBusy ? "Creating..." : "Create Account"}</button>
         {nuMsg && <p className={`msg ${nuMsg.ok ? "ok" : "bad"}`}>{nuMsg.text}</p>}
       </form>
+      </div>
+      )}
 
       <button className="full ghost" style={{ padding: 12, fontSize: 15 }} onClick={logout}>Log out</button>
       <AdminNav />
