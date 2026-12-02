@@ -22,6 +22,28 @@ export default function QrPage() {
     ).then(setCodes);
   }, [jumlah, base]);
 
+  // Draws the card (QR + "TABLE n" + caption) on a canvas and saves it as PNG.
+  async function downloadCard(c) {
+    const qrImg = new Image();
+    qrImg.src = await QRCode.toDataURL(c.url, { width: 1000, margin: 2 });
+    await qrImg.decode();
+    const W = 1000, H = 1240;
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const g = cv.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+    g.drawImage(qrImg, 0, 0, W, W);
+    g.fillStyle = "#111"; g.textAlign = "center";
+    g.font = "800 96px system-ui, sans-serif";
+    g.fillText(`TABLE ${c.meja}`, W / 2, W + 110);
+    g.font = "400 46px system-ui, sans-serif";
+    g.fillText("Scan to request a song", W / 2, W + 185);
+    const a = document.createElement("a");
+    a.href = cv.toDataURL("image/png");
+    a.download = `QR-Table-${c.meja}.png`;
+    a.click();
+  }
+
   return (
     <main className="wrap wide withnav">
       <div className="noprint">
@@ -41,6 +63,7 @@ export default function QrPage() {
             <img src={c.img} alt={`QR table ${c.meja}`} />
             <div style={{ fontWeight: 800, fontSize: 22 }}>TABLE {c.meja}</div>
             <div style={{ fontSize: 13 }}>Scan to request a song</div>
+            <button className="qrdl noprint" onClick={() => downloadCard(c)}>Download</button>
           </div>
         ))}
       </div>

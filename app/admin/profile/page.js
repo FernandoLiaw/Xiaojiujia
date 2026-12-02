@@ -17,6 +17,28 @@ export default function Profile() {
   const [nuMsg, setNuMsg] = useState(null);
   const [nuBusy, setNuBusy] = useState(false);
   const [open, setOpen] = useState(null);
+  const [installEvt, setInstallEvt] = useState(null);
+  const [installed, setInstalled] = useState(false);
+
+  useEffect(() => {
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+    if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) setInstalled(true);
+    const h = (e) => { e.preventDefault(); setInstallEvt(e); };
+    window.addEventListener("beforeinstallprompt", h);
+    window.addEventListener("appinstalled", () => setInstalled(true));
+    return () => window.removeEventListener("beforeinstallprompt", h);
+  }, []);
+
+  async function downloadApp() {
+    if (installEvt) {
+      installEvt.prompt();
+      const { outcome } = await installEvt.userChoice;
+      if (outcome === "accepted") setInstalled(true);
+      setInstallEvt(null);
+    } else {
+      setOpen("app");
+    }
+  }
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -80,7 +102,35 @@ export default function Profile() {
       <div className="card" style={{ display: "grid", gap: 10 }}>
         <button className="menubtn" onClick={() => { setPwMsg(null); setOpen("pw"); }}>Change Password <span>›</span></button>
         <button className="menubtn" onClick={() => { setNuMsg(null); setOpen("nu"); }}>Create New Account <span>›</span></button>
+        <button className="menubtn" onClick={downloadApp} disabled={installed}>
+          {installed ? "App installed" : "Download App"} <span>{installed ? "✓" : "↓"}</span>
+        </button>
       </div>
+
+      {open === "app" && (
+        <div className="modalbg" onClick={() => setOpen(null)}>
+          <div className="card modal" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="modalx" onClick={() => setOpen(null)}>×</button>
+            <h2 className="cardtitle">Download App</h2>
+            <p className="muted" style={{ marginTop: 4 }}>Add this admin page to your home screen to open it like an app.</p>
+            <label>iPhone / iPad (Safari)</label>
+            <ol className="steps">
+              <li>Tap the <b>Share</b> button (square with arrow up)</li>
+              <li>Choose <b>Add to Home Screen</b></li>
+              <li>Tap <b>Add</b></li>
+            </ol>
+            <label>Android (Chrome)</label>
+            <ol className="steps">
+              <li>Tap the <b>⋮</b> menu at the top right</li>
+              <li>Choose <b>Install app</b> or <b>Add to Home screen</b></li>
+            </ol>
+            <label>Computer (Chrome / Edge)</label>
+            <ol className="steps">
+              <li>Click the <b>install icon</b> in the address bar</li>
+            </ol>
+          </div>
+        </div>
+      )}
 
       {open === "pw" && (
       <div className="modalbg" onClick={() => setOpen(null)}>
