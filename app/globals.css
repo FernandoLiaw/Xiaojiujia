@@ -1,5 +1,6 @@
 .logo { display:block; width:130px; max-width:40%; margin:0 auto 4px; }
 .withnav { padding-bottom: 96px; }
+.cardtitle { font-size:17px; margin:0 0 4px; }
 .bottomnav { position:fixed; left:0; right:0; bottom:0; display:flex; background:#0c0a07; border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); z-index:10; }
 .bottomnav a { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 0 12px; color:var(--muted); text-decoration:none; font-size:11px; font-weight:600; letter-spacing:.06em; }
 .bottomnav a.active { color:var(--accent); }

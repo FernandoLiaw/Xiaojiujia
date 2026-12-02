@@ -8,12 +8,55 @@ export default function Profile() {
   const [session, setSession] = useState(undefined);
   const router = useRouter();
 
+  const [pw, setPw] = useState({ a: "", b: "" });
+  const [pwMsg, setPwMsg] = useState(null);
+  const [pwBusy, setPwBusy] = useState(false);
+
+  const [nu, setNu] = useState({ email: "", password: "" });
+  const [nuMsg, setNuMsg] = useState(null);
+  const [nuBusy, setNuBusy] = useState(false);
+
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
       if (!data.session) router.replace("/admin");
       else setSession(data.session);
     });
   }, []);
+
+  async function changePassword(e) {
+    e.preventDefault();
+    setPwMsg(null);
+    if (pw.a.length < 8) return setPwMsg({ ok: false, text: "Password must be at least 8 characters." });
+    if (pw.a !== pw.b) return setPwMsg({ ok: false, text: "Passwords do not match." });
+    setPwBusy(true);
+    const { error } = await supabase.auth.updateUser({ password: pw.a });
+    setPwBusy(false);
+    if (error) setPwMsg({ ok: false, text: error.message });
+    else {
+      setPw({ a: "", b: "" });
+      setPwMsg({ ok: true, text: "Password updated." });
+    }
+  }
+
+  async function createAccount(e) {
+    e.preventDefault();
+    setNuMsg(null);
+    if (nu.password.length < 8) return setNuMsg({ ok: false, text: "Password must be at least 8 characters." });
+    setNuBusy(true);
+    const { data } = await supabase.auth.getSession();
+    const res = await fetch("/api/create-user", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session?.access_token}` },
+      body: JSON.stringify(nu),
+    });
+    const out = await res.json().catch(() => ({}));
+    setNuBusy(false);
+    if (!res.ok) setNuMsg({ ok: false, text: out.error || "Failed to create account." });
+    else {
+      setNu({ email: "", password: "" });
+      setNuMsg({ ok: true, text: `Account created: ${out.email}` });
+    }
+  }
 
   async function logout() {
     await supabase.auth.signOut();
@@ -26,11 +69,34 @@ export default function Profile() {
     <main className="wrap withnav">
       <img src="/logo.png" alt="Xiao Jiu Jia" className="logo" />
       <h1 style={{ textAlign: "center" }}>Profile</h1>
+
       <div className="card">
         <label style={{ marginTop: 0 }}>Logged in as</label>
         <div style={{ fontSize: 17, wordBreak: "break-all" }}>{session.user.email}</div>
-        <button className="full" onClick={logout}>Log out</button>
       </div>
+
+      <form className="card" onSubmit={changePassword}>
+        <h2 className="cardtitle">Change Password</h2>
+        <label>New password</label>
+        <input type="password" autoComplete="new-password" value={pw.a} onChange={(e) => setPw({ ...pw, a: e.target.value })} required />
+        <label>Confirm new password</label>
+        <input type="password" autoComplete="new-password" value={pw.b} onChange={(e) => setPw({ ...pw, b: e.target.value })} required />
+        <button className="full" disabled={pwBusy}>{pwBusy ? "Saving..." : "Update Password"}</button>
+        {pwMsg && <p className={`msg ${pwMsg.ok ? "ok" : "bad"}`}>{pwMsg.text}</p>}
+      </form>
+
+      <form className="card" onSubmit={createAccount}>
+        <h2 className="cardtitle">Create New Account</h2>
+        <p className="muted" style={{ margin: 0, fontSize: 13 }}>The new account can log in to this admin page.</p>
+        <label>Email</label>
+        <input type="email" autoComplete="off" value={nu.email} onChange={(e) => setNu({ ...nu, email: e.target.value })} required />
+        <label>Password</label>
+        <input type="password" autoComplete="new-password" value={nu.password} onChange={(e) => setNu({ ...nu, password: e.target.value })} required />
+        <button className="full" disabled={nuBusy}>{nuBusy ? "Creating..." : "Create Account"}</button>
+        {nuMsg && <p className={`msg ${nuMsg.ok ? "ok" : "bad"}`}>{nuMsg.text}</p>}
+      </form>
+
+      <button className="full ghost" style={{ padding: 12, fontSize: 15 }} onClick={logout}>Log out</button>
       <AdminNav />
     </main>
   );
