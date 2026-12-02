@@ -15,6 +15,7 @@ export default function Admin() {
   const [rows, setRows] = useState([]);
   const [filter, setFilter] = useState("all");
   const [selId, setSelId] = useState(null);
+  const [confirmDel, setConfirmDel] = useState(false);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
@@ -54,10 +55,10 @@ export default function Admin() {
   }
 
   async function remove(id) {
-    if (!confirm("Delete this request?")) return false;
     await supabase.from("requests").delete().eq("id", id);
+    setConfirmDel(false);
+    setSelId(null);
     load();
-    return true;
   }
 
   if (session === undefined) return <main className="wrap">Loading...</main>;
@@ -139,9 +140,24 @@ export default function Admin() {
                 </button>
               ))}
             </div>
-            <button type="button" className="ghost full" style={{ color: "var(--bad)", padding: 10 }} onClick={async () => { if (await remove(sel.id)) setSelId(null); }}>
+            <button type="button" className="ghost full" style={{ color: "var(--bad)", padding: 10 }} onClick={() => setConfirmDel(true)}>
               Delete request
             </button>
+          </div>
+        </div>
+      )}
+
+      {sel && confirmDel && (
+        <div className="modalbg" style={{ zIndex: 60 }} onClick={() => setConfirmDel(false)}>
+          <div className="card modal" style={{ maxWidth: 340, textAlign: "center" }} onClick={(e) => e.stopPropagation()}>
+            <h2 className="cardtitle">Delete this request?</h2>
+            <p className="muted" style={{ margin: "6px 0 0" }}>
+              “{sel.judul}” from Table {sel.meja} will be permanently deleted.
+            </p>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginTop: 20 }}>
+              <button type="button" className="ghost" style={{ padding: 12, fontSize: 15 }} onClick={() => setConfirmDel(false)}>Cancel</button>
+              <button type="button" style={{ background: "var(--bad)", color: "#fff", boxShadow: "none" }} onClick={() => remove(sel.id)}>Delete</button>
+            </div>
           </div>
         </div>
       )}
