@@ -33,18 +33,6 @@ language sql security definer set search_path = public as $$
 $$;
 grant execute on function public.my_requests(uuid[]) to anon, authenticated;
 
--- Anti-spam: max 3 requests per table per 5 minutes
-create or replace function public.batas_request() returns trigger
-language plpgsql security definer set search_path = public as $$
-begin
-  if (select count(*) from requests
-      where meja = new.meja and created_at > now() - interval '5 minutes') >= 3 then
-    raise exception 'LIMIT reached';
-  end if;
-  return new;
-end $$;
-
-create trigger cek_batas before insert on public.requests
-  for each row execute function public.batas_request();
+-- No request limit: guests may request as many songs as they like.
 
 alter publication supabase_realtime add table public.requests;
