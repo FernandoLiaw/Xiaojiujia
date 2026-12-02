@@ -28,7 +28,7 @@ export default function MejaPage({ params }) {
         ok: false,
         text: error.message.includes("BATAS")
           ? "Meja ini sudah terlalu banyak request. Coba lagi beberapa menit lagi."
-          : "Gagal mengirim. Coba lagi.",
+          : `Gagal mengirim. Coba lagi. (${error.code || ""} ${error.message})`,
       });
     } else {
       setMsg({ ok: true, text: "Request terkirim! Lagu kamu masuk antrean." });
