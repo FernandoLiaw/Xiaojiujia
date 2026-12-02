@@ -18,10 +18,21 @@ table { width:100%; border-collapse:collapse; font-size:14px; }
 th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
 th { color:var(--muted); font-weight:500; font-size:12px; text-transform:uppercase; }
 .tablewrap { overflow-x:auto; }
+td.lagu { font-weight:600; min-width:160px; }
+@media (max-width: 700px) {
+  .tablewrap table, .tablewrap tbody, .tablewrap tr, .tablewrap td { display:block; width:100%; }
+  .tablewrap thead { display:none; }
+  .tablewrap tr { border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:12px; background:#14110e; }
+  .tablewrap td { display:flex; gap:12px; border:0; padding:5px 0; }
+  .tablewrap td::before { content:attr(data-label); flex:0 0 70px; color:var(--muted); font-size:12px; padding-top:2px; }
+  .tablewrap td.lagu { font-size:17px; min-width:0; }
+}
 .pill { display:inline-block; padding:2px 8px; border-radius:99px; font-size:12px; }
-.pill.menunggu { background:#3a2e14; color:var(--accent); }
-.pill.diputar { background:#173323; color:var(--ok); }
-.pill.ditolak { background:#3a1a18; color:var(--bad); }
+.pill.waiting { background:#3a2e14; color:var(--accent); }
+.pill.done { background:#173323; color:var(--ok); }
+.pill.rejected { background:#3a1a18; color:var(--bad); }
+.mine { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--line); }
+.pill { white-space:nowrap; font-weight:600; }
 .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
 .qrgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; margin-top:20px; }
 .qr { background:#fff; color:#111; border-radius:12px; padding:16px; text-align:center; }

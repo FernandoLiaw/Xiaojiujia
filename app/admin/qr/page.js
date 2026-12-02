@@ -24,20 +24,20 @@ export default function QrPage() {
   return (
     <main className="wrap wide">
       <div className="noprint">
-        <Link href="/admin" className="muted">← Kembali</Link>
-        <h1 style={{ marginTop: 12 }}>QR Code Meja</h1>
+        <Link href="/admin" className="muted">← Back</Link>
+        <h1 style={{ marginTop: 12 }}>Table QR Codes</h1>
         <div className="row" style={{ marginTop: 12 }}>
-          <label style={{ margin: 0 }}>Jumlah meja</label>
+          <label style={{ margin: 0 }}>Number of tables</label>
           <input type="number" min={1} max={100} value={jumlah} onChange={(e) => setJumlah(e.target.value)} style={{ width: 100 }} />
-          <button onClick={() => window.print()}>Cetak</button>
+          <button onClick={() => window.print()}>Print</button>
         </div>
       </div>
       <div className="qrgrid">
         {codes.map((c) => (
           <div className="qr" key={c.meja}>
-            <img src={c.img} alt={`QR meja ${c.meja}`} />
-            <div style={{ fontWeight: 800, fontSize: 22 }}>MEJA {c.meja}</div>
-            <div style={{ fontSize: 13 }}>Scan untuk request lagu 🎵</div>
+            <img src={c.img} alt={`QR table ${c.meja}`} />
+            <div style={{ fontWeight: 800, fontSize: 22 }}>TABLE {c.meja}</div>
+            <div style={{ fontSize: 13 }}>Scan to request a song 🎵</div>
           </div>
         ))}
       </div>

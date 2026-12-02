@@ -1,10 +1,10 @@
 import "./globals.css";
 
-export const metadata = { title: "Request Lagu", description: "Request lagu dari meja kamu" };
+export const metadata = { title: "Song Request", description: "Request a song from your table" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id">
+    <html lang="en">
       <body>{children}</body>
     </html>
   );
